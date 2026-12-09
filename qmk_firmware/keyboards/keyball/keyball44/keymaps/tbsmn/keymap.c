@@ -19,8 +19,12 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #include QMK_KEYBOARD_H
 
 #include "quantum.h"
+#include "dynamic_keymap.h"
 #include "features/achordion.h"
 // #include "features/tap_flow.h"
+
+// Custom keycode: reload the VIA dynamic keymap from the compiled keymaps[].
+enum { KBRESET = QK_USER_0 };
 
 // ── OS Logos ──────────────────────────────────────────────────────────────────
 #ifdef OLED_ENABLE
@@ -99,48 +103,48 @@ static const char PROGMEM macos_logo[] = {
 
 // clang-format off
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
-  // keymap for default (VIA)
-  [0] = LAYOUT_universal(
-    KC_ESC   , KC_Q     , KC_W     , KC_E     , KC_R     , KC_T     ,                                        KC_Y     , KC_U     , KC_I     , KC_O     , KC_P     , KC_DEL   ,
-    KC_TAB   , KC_A     , KC_S     , KC_D     , KC_F     , KC_G     ,                                        KC_H     , KC_J     , KC_K     , KC_L     , KC_SCLN  , S(KC_7)  ,
-    KC_LSFT  , KC_Z     , KC_X     , KC_C     , KC_V     , KC_B     ,                                        KC_N     , KC_M     , KC_COMM  , KC_DOT   , KC_SLSH  , KC_INT1  ,
-              KC_LALT,KC_LGUI,LCTL_T(KC_LNG2)     ,LT(1,KC_SPC),LT(3,KC_LNG1),                  KC_BSPC,LT(2,KC_ENT), RCTL_T(KC_LNG2),     KC_RALT  , KC_PSCR
+  // Live layout baked from the keyboard's VIA dynamic keymap (right-ball variant).
+  [0] = LAYOUT_right_ball(
+    TO(0)          , KC_Y           , KC_Z           , KC_U           , KC_A           , KC_Q           , KC_P           , KC_B           , KC_M           , KC_L           , KC_F           , KC_J           ,
+    KC_ESC         , LCTL_T(KC_C)   , LALT_T(KC_S)   , LT(3, KC_I)    , LGUI_T(KC_E)   , KC_O           , KC_D           , RGUI_T(KC_T)   , LT(3, KC_N)    , RALT_T(KC_R)   , RCTL_T(KC_H)   , KC_MINS        ,
+    LSFT(LGUI(KC_4)), KC_V           , KC_X           , KC_LBRC        , KC_QUOT        , KC_SCLN        , KC_W           , KC_G           , KC_COMM        , KC_DOT         , KC_K           , C(KC_TAB)      ,
+              MO(1)          , KC_SPC         , LT(2, KC_TAB)  , LSFT_T(KC_SPC) , LT(5, KC_ESC)  ,   LT(5, KC_ENT)  , RSFT_T(KC_BSPC), A(KC_F16)      
   ),
 
-  [1] = LAYOUT_universal(
-    SSNP_FRE ,  KC_F1   , KC_F2    , KC_F3   , KC_F4    , KC_F5    ,                                         KC_F6    , KC_F7    , KC_F8    , KC_F9    , KC_F10   , KC_F11   ,
-    SSNP_VRT ,  _______ , _______  , KC_UP   , KC_ENT   , KC_DEL   ,                                         KC_PGUP  , KC_BTN1  , KC_UP    , KC_BTN2  , KC_BTN3  , KC_F12   ,
-    SSNP_HOR ,  _______ , KC_LEFT  , KC_DOWN , KC_RGHT  , KC_BSPC  ,                                         KC_PGDN  , KC_LEFT  , KC_DOWN  , KC_RGHT  , _______  , _______  ,
-                  _______  , _______ , _______  ,         _______  , _______  ,                   _______  , _______  , _______       , _______  , _______
+  [1] = LAYOUT_right_ball(
+    SSNP_FRE       , SSNP_VRT       , SSNP_HOR       , _______        , AML_TO         , RGB_TOG        , KC_PGUP        , KC_F7          , KC_F8          , KC_F9          , _______        , KC_KB_VOLUME_UP,
+    QK_BOOT        , SCRL_DVD       , CPI_I100       , CPI_I1K        , AML_I50        , RGB_HUI        , KC_PGDN        , KC_MS_BTN1     , SCRL_MO        , KC_MS_BTN2     , KC_MS_BTN3     , KC_KB_VOLUME_DOWN,
+    KBRESET        , SCRL_DVI       , CPI_D100       , CPI_D1K        , AML_D50        , RGB_HUD        , _______        , SCRL_MO        , _______        , _______        , _______        , KC_KB_MUTE     ,
+              _______        , KBC_SAVE       , _______        , _______        , _______        ,   _______        , _______        , TO(4)          
   ),
 
-  [2] = LAYOUT_universal(
-    _______  ,S(KC_QUOT), KC_7     , KC_8    , KC_9     , S(KC_8)  ,                                         S(KC_9)  , S(KC_1)  , S(KC_6)  , KC_LBRC  , S(KC_4)  , _______  ,
-    _______  ,S(KC_SCLN), KC_4     , KC_5    , KC_6     , KC_RBRC  ,                                         KC_NUHS  , KC_MINS  , S(KC_EQL), S(KC_3)  , KC_QUOT  , S(KC_2)  ,
-    _______  ,S(KC_MINS), KC_1     , KC_2    , KC_3     ,S(KC_RBRC),                                        S(KC_NUHS),S(KC_INT1), KC_EQL   ,S(KC_LBRC),S(KC_SLSH),S(KC_INT3),
-                  KC_0     , KC_DOT  , _______  ,         _______  , _______  ,                   KC_DEL   , _______  , _______       , _______  , _______
+  [2] = LAYOUT_right_ball(
+    DT_PRNT        , _______        , _______        , KC_UP          , KC_F3          , KC_PGUP        , S(KC_RBRC)     , KC_7           , KC_8           , KC_9           , KC_RBRC        , KC_SLSH        ,
+    DT_UP          , KC_LCTL        , KC_LEFT        , KC_DOWN        , KC_RGHT        , KC_PGDN        , S(KC_7)        , RGUI_T(KC_4)   , KC_5           , RALT_T(KC_6)   , RCTL_T(KC_DOT) , S(KC_RBRC)     ,
+    DT_DOWN        , _______        , _______        , _______        , KC_F1          , _______        , S(KC_0)        , KC_1           , KC_2           , KC_3           , KC_COMM        , S(KC_7)        ,
+              _______        , _______        , _______        , _______        , _______        ,   KC_DEL         , LSFT_T(KC_0)   , _______        
   ),
 
-  [3] = LAYOUT_universal(
-    RGB_TOG  , AML_TO   , AML_I50  , AML_D50  , _______  , _______  ,                                        RGB_M_P  , RGB_M_B  , RGB_M_R  , RGB_M_SW , RGB_M_SN , RGB_M_K  ,
-    RGB_MOD  , RGB_HUI  , RGB_SAI  , RGB_VAI  , _______  , SCRL_DVI ,                                        RGB_M_X  , RGB_M_G  , RGB_M_T  , RGB_M_TW , _______  , _______  ,
-    RGB_RMOD , RGB_HUD  , RGB_SAD  , RGB_VAD  , _______  , SCRL_DVD ,                                        CPI_D1K  , CPI_D100 , CPI_I100 , CPI_I1K  , _______  , KBC_SAVE ,
-                  QK_BOOT  , KBC_RST  , _______  ,        _______  , _______  ,                   _______  , _______  , _______       , KBC_RST  , QK_BOOT
+  [3] = LAYOUT_right_ball(
+    _______        , _______        , S(KC_SLSH)     , A(KC_5)        , A(KC_6)        , KC_GRV         , S(KC_1)        , KC_NUBS        , S(KC_NUBS)     , S(KC_0)        , S(KC_6)        , A(KC_L)        ,
+    _______        , KC_BSLS        , S(KC_7)        , A(KC_8)        , A(KC_9)        , S(KC_RBRC)     , S(KC_MINS)     , S(KC_8)        , S(KC_9)        , KC_SLSH        , A(KC_SLSH)     , KC_EQL         ,
+    _______        , S(KC_EQL)      , S(KC_4)        , A(KC_7)        , A(KC_N)        , KC_NUHS        , KC_RBRC        , S(KC_5)        , S(KC_2)        , S(KC_NUHS)     , S(KC_GRV)      , _______        ,
+              _______        , _______        , _______        , _______        , _______        ,   _______        , _______        , _______        
   ),
 
-   [4] = LAYOUT_universal(
-     RGB_TOG  , AML_TO   , AML_I50  , AML_D50  , _______  , _______  ,                                        RGB_M_P  , RGB_M_B  , RGB_M_R  , RGB_M_SW , RGB_M_SN , RGB_M_K  ,
-     RGB_MOD  , RGB_HUI  , RGB_SAI  , RGB_VAI  , _______  , SCRL_DVI ,                                        RGB_M_X  , RGB_M_G  , RGB_M_T  , RGB_M_TW , _______  , _______  ,
-     RGB_RMOD , RGB_HUD  , RGB_SAD  , RGB_VAD  , _______  , SCRL_DVD ,                                        CPI_D1K  , CPI_D100 , CPI_I100 , CPI_I1K  , _______  , KBC_SAVE ,
-                   QK_BOOT  , KBC_RST  , _______  ,        _______  , _______  ,                   _______  , _______  , _______       , KBC_RST  , QK_BOOT
-   ),
+  [4] = LAYOUT_right_ball(
+    KC_TAB         , KC_T           , KC_Q           , KC_W           , KC_E           , KC_R           , KC_MS_WH_UP    , KC_MS_BTN3     , KC_LSFT        , KC_MS_BTN6     , KC_F2          , G(KC_F)        ,
+    KC_ESC         , KC_LSFT        , KC_A           , KC_S           , KC_D           , KC_F           , KC_MS_WH_DOWN  , KC_MS_BTN1     , KC_MS_BTN2     , KC_LCTL        , KC_F3          , G(KC_1)        ,
+    KC_ENT         , KC_C           , KC_1           , KC_X           , KC_C           , KC_V           , KC_H           , KC_1           , KC_2           , KC_3           , KC_N           , A(KC_F4)       ,
+              KC_I           , KC_LALT        , KC_LCTL        , KC_SPC         , KC_G           ,   KC_V           , KC_M           , TO(0)          
+  ),
 
-   [5] = LAYOUT_universal(
-     RGB_TOG  , AML_TO   , AML_I50  , AML_D50  , _______  , _______  ,                                        RGB_M_P  , RGB_M_B  , RGB_M_R  , RGB_M_SW , RGB_M_SN , RGB_M_K  ,
-     RGB_MOD  , RGB_HUI  , RGB_SAI  , RGB_VAI  , _______  , SCRL_DVI ,                                        RGB_M_X  , RGB_M_G  , RGB_M_T  , RGB_M_TW , _______  , _______  ,
-     RGB_RMOD , RGB_HUD  , RGB_SAD  , RGB_VAD  , _______  , SCRL_DVD ,                                        CPI_D1K  , CPI_D100 , CPI_I100 , CPI_I1K  , _______  , KBC_SAVE ,
-                   QK_BOOT  , KBC_RST  , _______  ,        _______  , _______  ,                   _______  , _______  , _______       , KBC_RST  , QK_BOOT
-   ),
+  [5] = LAYOUT_right_ball(
+    _______        , _______        , S(KC_SLSH)     , RALT(KC_8)     , RALT(KC_9)     , KC_GRV         , S(KC_1)        , KC_NUBS        , S(KC_NUBS)     , S(KC_0)        , S(KC_6)        , RALT(KC_Q)     ,
+    _______        , RALT(KC_MINS)  , S(KC_7)        , RALT(KC_7)     , RALT(KC_0)     , S(KC_RBRC)     , S(KC_MINS)     , S(KC_8)        , S(KC_9)        , KC_SLSH        , RSFT(KC_SLSH)  , KC_EQL         ,
+    _______        , S(KC_EQL)      , S(KC_4)        , RALT(KC_NUBS)  , RALT(KC_RBRC)  , KC_NUHS        , KC_RBRC        , S(KC_5)        , S(KC_2)        , S(KC_NUHS)     , S(KC_GRV)      , _______        ,
+              _______        , _______        , _______        , _______        , _______        ,   _______        , _______        , _______        
+  ),
 };
 
 const uint16_t PROGMEM mouse_combo1[] = {RGUI_T(KC_T), LT(3, KC_N), COMBO_END};
@@ -198,6 +202,14 @@ layer_state_t layer_state_set_user(layer_state_t state) {
 //-------  achordion
 bool process_record_user(uint16_t keycode, keyrecord_t* record) {
   if (!process_achordion(keycode, record)) { return false; }
+
+  if (keycode == KBRESET) {
+    if (record->event.pressed) {
+      dynamic_keymap_reset();
+    }
+    return false;
+  }
+
   // Your macros ...
 
   return true;
